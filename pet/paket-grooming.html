@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paket Grooming | CatCare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .grooming-section{
+            margin-top:120px;
+            padding:20px;
+        }
+
+        .grooming-title{
+            text-align:center;
+            font-size:48px;
+            color:#5C4033;
+            margin-bottom:50px;
+        }
+
+        .grooming-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .grooming-card{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 5px 20px rgba(0,0,0,.08);
+            transition:.3s;
+
+            display:flex;
+            flex-direction:column;
+        }
+
+        .grooming-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .grooming-card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .grooming-content{
+            padding:25px;
+            display:flex;
+            flex-direction:column;
+            flex:1;
+        }
+
+        .badge{
+            display:inline-block;
+            background:#D4A373;
+            color:white;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:12px;
+            margin-bottom:15px;
+            width:max-content;
+        }
+
+        .grooming-content h3{
+            font-size:28px;
+            color:#2c2c2c;
+            margin-bottom:10px;
+        }
+
+        .grooming-content p{
+            color:#666;
+            line-height:1.6;
+            min-height:60px;
+        }
+
+        .price{
+            margin-top:auto;
+            font-size:32px;
+            font-weight:700;
+            color:#8B5E3C;
+            padding-top:15px;
+        }
+
+        .booking-btn{
+            margin-top:20px;
+            width:100%;
+            border:none;
+            background:#8B5E3C;
+            color:white;
+            padding:15px;
+            border-radius:12px;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .booking-btn:hover{
+            background:#6F472D;
+        }
+
+        @media(max-width:768px){
+
+            .grooming-title{
+                font-size:36px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div id="navbar"></div>
+
+<section class="grooming-section">
+
+    <div class="container">
+
+        <h1 class="grooming-title">
+            Paket Grooming
+        </h1>
+
+        <div class="grooming-grid">
+
+            <!-- Basic -->
+
+            <div class="grooming-card">
+
+                <img src="images/Grooming Basic.jpeg" alt="Grooming Basic">
+
+                <div class="grooming-content">
+
+                    <span class="badge">
+                        Paket Hemat
+                    </span>
+
+                    <h3>Grooming Basic</h3>
+
+                    <p>
+                        Mandi, pengeringan bulu, dan potong kuku.
+                        Cocok untuk perawatan rutin kucing Anda.
+                    </p>
+
+                    <div class="price">
+                        Rp 50.000
+                    </div>
+
+                    <button
+                    class="booking-btn"
+                    onclick="bookingPaket('Grooming Basic',50000)">
+
+                        Booking Sekarang
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Premium -->
+
+            <div class="grooming-card">
+
+                <img src="images/Grooming Premium.jpeg" alt="Grooming Premium">
+
+                <div class="grooming-content">
+
+                    <span class="badge">
+                        Terlaris
+                    </span>
+
+                    <h3>Grooming Premium</h3>
+
+                    <p>
+                        Mandi, potong kuku, bersihkan telinga,
+                        dan perawatan bulu agar lebih sehat.
+                    </p>
+
+                    <div class="price">
+                        Rp 80.000
+                    </div>
+
+                    <button
+                    class="booking-btn"
+                    onclick="bookingPaket('Grooming Premium',80000)">
+
+                        Booking Sekarang
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Complete -->
+
+            <div class="grooming-card">
+
+                <img src="images/Grooming Complete.jpeg" alt="Grooming Complete">
+
+                <div class="grooming-content">
+
+                    <span class="badge">
+                        Premium Care
+                    </span>
+
+                    <h3>Grooming Complete</h3>
+
+                    <p>
+                        Perawatan lengkap mulai dari mandi,
+                        kebersihan telinga, kuku, hingga parfum.
+                    </p>
+
+                    <div class="price">
+                        Rp 120.000
+                    </div>
+
+                    <button
+                    class="booking-btn"
+                    onclick="bookingPaket('Grooming Complete',120000)">
+
+                        Booking Sekarang
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Luxury -->
+
+            <div class="grooming-card">
+
+                <img src="images/Grooming Luxury.jpeg" alt="Grooming Luxury">
+
+                <div class="grooming-content">
+
+                    <span class="badge">
+                        VIP Service
+                    </span>
+
+                    <h3>Grooming Luxury</h3>
+
+                    <p>
+                        Perawatan eksklusif dengan treatment VIP,
+                        spa bulu, parfum premium dan konsultasi.
+                    </p>
+
+                    <div class="price">
+                        Rp 180.000
+                    </div>
+
+                    <button
+                    class="booking-btn"
+                    onclick="bookingPaket('Grooming Luxury',180000)">
+
+                        Booking Sekarang
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+function bookingPaket(nama,harga){
+
+    localStorage.setItem(
+        "bookingPaket",
+        nama
+    );
+
+    localStorage.setItem(
+        "bookingHarga",
+        harga
+    );
+
+    window.location.href =
+    "booking-grooming.html";
+}
+
+</script>
+
+<script src="js/navbar.js"></script>
+
+</body>
+</html>

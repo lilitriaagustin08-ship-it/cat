@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paket Perawatan | CatCare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .perawatan-section{
+            margin-top:120px;
+            padding:20px;
+        }
+
+        .perawatan-title{
+            text-align:center;
+            font-size:48px;
+            color:#5C4033;
+            margin-bottom:50px;
+        }
+
+        .perawatan-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:30px;
+        }
+
+        .perawatan-card{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 5px 20px rgba(0,0,0,.08);
+            transition:.3s;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .perawatan-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .perawatan-card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .perawatan-content{
+            padding:25px;
+            flex:1;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .badge{
+            display:inline-block;
+            background:#D4A373;
+            color:white;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:12px;
+            margin-bottom:15px;
+            width:max-content;
+        }
+
+        .perawatan-content h3{
+            font-size:26px;
+            margin-bottom:10px;
+            color:#2c2c2c;
+        }
+
+        .perawatan-content p{
+            color:#666;
+            line-height:1.6;
+            min-height:80px;
+        }
+
+        .price{
+            margin-top:auto;
+            font-size:30px;
+            font-weight:700;
+            color:#8B5E3C;
+        }
+
+        .booking-btn{
+            width:100%;
+            margin-top:20px;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:#8B5E3C;
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .booking-btn:hover{
+            background:#6F472D;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div id="navbar"></div>
+
+<section class="perawatan-section">
+
+<div class="container">
+
+<h1 class="perawatan-title">
+    Paket Perawatan Kucing
+</h1>
+
+<div class="perawatan-grid">
+
+    <!-- Paket 1 -->
+
+    <div class="perawatan-card">
+
+        <img src="images/Perawatan Bulu.jpeg">
+
+        <div class="perawatan-content">
+
+            <span class="badge">
+                Perawatan Bulu
+            </span>
+
+            <h3>Perawatan Bulu</h3>
+
+            <p>
+                Menjaga kesehatan bulu agar tetap lembut,
+                bersih, tidak kusut, dan mengurangi kerontokan.
+            </p>
+
+            <div class="price">
+                Rp 75.000
+            </div>
+
+            <button
+            class="booking-btn"
+            onclick="bookingPerawatan(
+            'Perawatan Bulu',
+            75000
+            )">
+
+                Booking Sekarang
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Paket 2 -->
+
+    <div class="perawatan-card">
+
+        <img src="images/Perawatan Kesehatan.jpeg">
+
+        <div class="perawatan-content">
+
+            <span class="badge">
+                Kesehatan
+            </span>
+
+            <h3>Perawatan Kesehatan</h3>
+
+            <p>
+                Pemeriksaan kesehatan rutin,
+                pengecekan berat badan,
+                dan konsultasi dokter hewan.
+            </p>
+
+            <div class="price">
+                Rp 100.000
+            </div>
+
+            <button
+            class="booking-btn"
+            onclick="bookingPerawatan(
+            'Perawatan Kesehatan',
+            100000
+            )">
+
+                Booking Sekarang
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Paket 3 -->
+
+    <div class="perawatan-card">
+
+        <img src="images/Premium Care.jpeg">
+
+        <div class="perawatan-content">
+
+            <span class="badge">
+                Terlaris
+            </span>
+
+            <h3>Premium Care</h3>
+
+            <p>
+                Grooming, vitamin,
+                pemeriksaan kesehatan,
+                serta perawatan bulu lengkap.
+            </p>
+
+            <div class="price">
+                Rp 180.000
+            </div>
+
+            <button
+            class="booking-btn"
+            onclick="bookingPerawatan(
+            'Premium Care',
+            180000
+            )">
+
+                Booking Sekarang
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Paket 4 -->
+
+    <div class="perawatan-card">
+
+        <img src="images/Cat Spa Treatment.jpeg">
+
+        <div class="perawatan-content">
+
+            <span class="badge">
+                Premium
+            </span>
+
+            <h3>Cat Spa Treatment</h3>
+
+            <p>
+                Spa khusus kucing dengan
+                treatment kulit dan bulu premium.
+            </p>
+
+            <div class="price">
+                Rp 150.000
+            </div>
+
+            <button
+            class="booking-btn"
+            onclick="bookingPerawatan(
+            'Cat Spa Treatment',
+            150000
+            )">
+
+                Booking Sekarang
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Paket 5 -->
+
+    <div class="perawatan-card">
+
+        <img src="images/Ear Cleaning.jpeg">
+
+        <div class="perawatan-content">
+
+            <span class="badge">
+                Kebersihan
+            </span>
+
+            <h3>Ear Cleaning</h3>
+
+            <p>
+                Membersihkan telinga kucing
+                untuk mencegah infeksi
+                dan menjaga kebersihan.
+            </p>
+
+            <div class="price">
+                Rp 40.000
+            </div>
+
+            <button
+            class="booking-btn"
+            onclick="bookingPerawatan(
+            'Ear Cleaning',
+            40000
+            )">
+
+                Booking Sekarang
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Paket 6 -->
+
+    <div class="perawatan-card">
+
+        <img src="images/Nail Care.jpeg">
+
+        <div class="perawatan-content">
+
+            <span class="badge">
+                Perawatan Kuku
+            </span>
+
+            <h3>Nail Care</h3>
+
+            <p>
+                Pemotongan dan perawatan kuku
+                agar lebih sehat, bersih,
+                dan aman untuk kucing.
+            </p>
+
+            <div class="price">
+                Rp 35.000
+            </div>
+
+            <button
+            class="booking-btn"
+            onclick="bookingPerawatan(
+            'Nail Care',
+            35000
+            )">
+
+                Booking Sekarang
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function bookingPerawatan(nama,harga){
+
+    localStorage.setItem(
+        "bookingPaket",
+        nama
+    );
+
+    localStorage.setItem(
+        "bookingHarga",
+        harga
+    );
+
+    window.location.href =
+    "booking-perawatan.html";
+
+}
+
+</script>
+
+<script src="js/navbar.js"></script>
+
+</body>
+</html>

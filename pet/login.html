@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | CatCare</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <div class="auth-logo">
+            🐾
+        </div>
+
+        <h2>Selamat Datang</h2>
+
+        <p class="auth-subtitle">
+            Login untuk melanjutkan ke PetCare Shop
+        </p>
+
+        <form>
+
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" placeholder="Masukkan Email" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    placeholder="Masukkan Password"
+                    id="password"
+                    required>
+
+                <span class="toggle-password"
+                    onclick="togglePassword()">
+                    <i class="fa-solid fa-eye"></i>
+                </span>
+            </div>
+
+            <div class="auth-options">
+
+                <label>
+                    <input type="checkbox">
+                    Ingat Saya
+                </label>
+
+                <a href="#">
+                    Lupa Password?
+                </a>
+
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="divider">
+            <span>atau</span>
+        </div>
+
+        <a href="index.html" class="home-btn">
+            ← Kembali ke Beranda
+        </a>
+
+        <div class="auth-link">
+            Belum punya akun?
+            <a href="register.html">
+                Daftar Sekarang
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword() {
+
+    let password =
+        document.getElementById("password");
+
+    if(password.type === "password"){
+        password.type = "text";
+    }else{
+        password.type = "password";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

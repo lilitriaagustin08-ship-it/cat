@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Booking Perawatan | CatCare</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.booking-box{
+
+    max-width:700px;
+    margin:120px auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+}
+
+.booking-box h2{
+
+    margin-bottom:20px;
+
+}
+
+.form-group{
+
+    margin-bottom:20px;
+
+}
+
+.form-group label{
+
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+
+}
+
+.form-group input,
+.form-group textarea{
+
+    width:100%;
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+}
+
+.booking-btn{
+
+    width:100%;
+
+    background:#8B5E3C;
+
+    color:white;
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+.booking-btn:hover{
+
+    background:#6f472d;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="navbar"></div>
+
+<div class="booking-box">
+
+<h2>Booking Perawatan</h2>
+
+<p>
+Paket :
+<strong id="paket"></strong>
+</p>
+
+<p>
+Harga :
+<strong id="harga"></strong>
+</p>
+
+<br>
+
+<form onsubmit="bookingSuccess(event)">
+
+<div class="form-group">
+
+<label>Nama Pemilik</label>
+
+<input type="text" required>
+
+</div>
+
+<div class="form-group">
+
+<label>Nomor WhatsApp</label>
+
+<input type="text" required>
+
+</div>
+
+<div class="form-group">
+
+<label>Nama Kucing</label>
+
+<input type="text" required>
+
+</div>
+
+<div class="form-group">
+
+<label>Tanggal Booking</label>
+
+<input type="date" required>
+
+</div>
+
+<div class="form-group">
+
+<label>Catatan</label>
+
+<textarea rows="4"></textarea>
+
+</div>
+
+<button class="booking-btn">
+
+Konfirmasi Booking
+
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("paket").innerText =
+localStorage.getItem("bookingPaket");
+
+document.getElementById("harga").innerText =
+"Rp " +
+Number(
+localStorage.getItem("bookingHarga")
+).toLocaleString("id-ID");
+
+function bookingSuccess(e){
+
+    e.preventDefault();
+
+    alert(
+        "Booking Grooming Berhasil!"
+    );
+
+    window.location.href =
+    "index.html";
+
+}
+
+</script>
+
+<script src="js/navbar.js"></script>
+
+</body>
+</html>

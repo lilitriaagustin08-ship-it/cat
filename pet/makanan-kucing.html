@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makanan Kucing | CatCare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar Otomatis -->
+    <div id="navbar"></div>
+
+    <section class="products" style="margin-top:120px">
+
+        <div class="container">
+
+            <h2>Makanan Kucing</h2>
+
+            <div class="product-grid">
+
+                <!-- Produk 1 -->
+                <div class="product-card">
+
+                    <img src="images/whiskas.jpg" alt="">
+
+                    <h3>Whiskas Adult Tuna</h3>
+
+                    <p>Rp 45.000</p>
+
+                    <div class="action-btn">
+
+                        <button class="cart-btn"
+                            onclick="addToCart(
+                            'Whiskas Adult Tuna',
+                            45000,
+                            'images/whiskas.jpg'
+                        )">
+
+                            Keranjang
+
+                        </button>
+
+                        <button class="buy-btn"
+                            onclick="buyNow(
+                            'Whiskas Adult Tuna',
+                            45000,
+                            'images/whiskas.jpg'
+                        )">
+
+                            Beli
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="product-card">
+
+                    <img src="images/me-o.jpg" alt="">
+
+                    <h3>Me-O Seafood</h3>
+
+                    <p>Rp 55.000</p>
+
+                    <div class="action-btn">
+
+                        <button class="cart-btn"
+                            onclick="addToCart(
+                            'Me-O Seafood',
+                            55000,
+                            'images/me-o.jpg'
+                        )">
+
+                            Keranjang
+
+                        </button>
+
+                        <button class="buy-btn"
+                            onclick="buyNow(
+                            'Me-O Seafood',
+                            55000,
+                            'images/me-o.jpg'
+                        )">
+
+                            Beli
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="product-card">
+
+                    <img src="images/proplan.webp" alt="">
+
+                    <h3>Pro Plan Adult</h3>
+
+                    <p>Rp 120.000</p>
+
+                    <div class="action-btn">
+
+                        <button class="cart-btn"
+                            onclick="addToCart(
+                            'Pro Plan Adult',
+                            120000,
+                            'images/proplan.webp'
+                        )">
+
+                            Keranjang
+
+                        </button>
+
+                        <button class="buy-btn"
+                            onclick="buyNow(
+                            'Pro Plan Adult',
+                            120000,
+                            'images/proplan.webp'
+                        )">
+
+                            Beli
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Produk 4 -->
+                <div class="product-card">
+
+                    <img src="images/royalcanin.webp" alt="">
+
+                    <h3>Royal Canin</h3>
+
+                    <p>Rp 180.000</p>
+
+                    <div class="action-btn">
+
+                        <button class="cart-btn"
+                            onclick="addToCart(
+                            'Royal Canin',
+                            180000,
+                            'images/royalcanin.webp'
+                        )">
+
+                            Keranjang
+
+                        </button>
+
+                        <button class="buy-btn"
+                            onclick="buyNow(
+                            'Royal Canin',
+                            180000,
+                            'images/royalcanin.webp'
+                        )">
+
+                            Beli
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Produk 5 -->
+                <div class="product-card">
+
+                    <img src="images/kitcat.webp" alt="">
+
+                    <h3>Kitcat</h3>
+
+                    <p>Rp 24.000</p>
+
+                    <div class="action-btn">
+
+                        <button class="cart-btn"
+                            onclick="addToCart(
+                            'Kitcat',
+                            24000,
+                            'images/kitcat.webp'
+                        )">
+
+                            Keranjang
+
+                        </button>
+
+                        <button class="buy-btn"
+                            onclick="buyNow(
+                            'Kitcat',
+                            24000,
+                            'images/kitcat.webp'
+                        )">
+
+                            Beli
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Produk 6 -->
+                <div class="product-card">
+
+                    <img src="images/pate.webp" alt="">
+
+                    <h3>Pate / Loaf</h3>
+
+                    <p>Rp 22.000</p>
+
+                    <div class="action-btn">
+
+                        <button class="cart-btn"
+                            onclick="addToCart(
+                            'Pate Loaf',
+                            22000,
+                            'images/pate.webp'
+                        )">
+
+                            Keranjang
+
+                        </button>
+
+                        <button class="buy-btn"
+                            onclick="buyNow(
+                            'Pate Loaf',
+                            22000,
+                            'images/pate.webp'
+                        )">
+
+                            Beli
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Produk 7 -->
+                <div class="product-card">
+
+                    <img src="images/churu.jpg" alt="">
+
+                    <h3>Ciao Churu</h3>
+
+                    <p>Rp 27.000</p>
+
+                    <div class="action-btn">
+
+                        <button class="cart-btn"
+                            onclick="addToCart(
+                            'Ciao Churu',
+                            27000,
+                            'images/churu.jpg'
+                        )">
+
+                            Keranjang
+
+                        </button>
+
+                        <button class="buy-btn"
+                            onclick="buyNow(
+                            'Ciao Churu',
+                            27000,
+                            'images/churu.jpg'
+                        )">
+
+                            Beli
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Javascript -->
+    <script src="js/cart.js"></script>
+    <script src="js/navbar.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register | PetCare</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <div class="auth-logo">
+            🐾
+        </div>
+
+        <h2>Buat Akun Baru</h2>
+
+        <p class="auth-subtitle">
+            Bergabung bersama PetCare Shop sekarang
+        </p>
+
+        <form>
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text"
+                       placeholder="Nama Lengkap"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email"
+                       placeholder="Alamat Email"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-phone"></i>
+                <input type="text"
+                       placeholder="Nomor Telepon"
+                       required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required>
+
+                <span class="toggle-password"
+                    onclick="togglePassword('password')">
+                    <i class="fa-solid fa-eye"></i>
+                </span>
+
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Konfirmasi Password"
+                    required>
+
+                <span class="toggle-password"
+                    onclick="togglePassword('confirmPassword')">
+                    <i class="fa-solid fa-eye"></i>
+                </span>
+
+            </div>
+
+            <div class="auth-options">
+
+                <label>
+                    <input type="checkbox" required>
+                    Saya setuju dengan syarat & ketentuan
+                </label>
+
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Daftar Sekarang
+            </button>
+
+        </form>
+
+        <div class="divider">
+            <span>atau</span>
+        </div>
+
+        <a href="index.html" class="home-btn">
+            ← Kembali ke Beranda
+        </a>
+
+        <div class="auth-link">
+            Sudah punya akun?
+            <a href="login.html">
+                Login Sekarang
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(id){
+
+    const input =
+        document.getElementById(id);
+
+    if(input.type === "password"){
+        input.type = "text";
+    }else{
+        input.type = "password";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

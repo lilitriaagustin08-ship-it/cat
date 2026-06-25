@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | CatCare</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+    .checkout-container{
+        max-width:900px;
+        margin:120px auto 50px;
+        padding:20px;
+    }
+
+    .checkout-card{
+        background:white;
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 5px 20px rgba(0,0,0,.08);
+    }
+
+    .checkout-card h2{
+        margin-bottom:20px;
+    }
+
+    .checkout-item{
+        display:flex;
+        justify-content:space-between;
+        padding:15px 0;
+        border-bottom:1px solid #eee;
+    }
+
+    .checkout-total{
+        margin-top:20px;
+        text-align:right;
+        font-size:22px;
+        font-weight:700;
+        color:#8B5E3C;
+    }
+
+    .form-group{
+        margin-top:20px;
+    }
+
+    .form-group label{
+        display:block;
+        margin-bottom:8px;
+        font-weight:600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select{
+
+        width:100%;
+        padding:12px;
+        border:1px solid #ddd;
+        border-radius:10px;
+        outline:none;
+
+    }
+
+    .checkout-btn{
+
+        width:100%;
+        margin-top:25px;
+        padding:15px;
+
+        border:none;
+        border-radius:12px;
+
+        background:#8B5E3C;
+        color:white;
+
+        font-size:16px;
+        font-weight:600;
+
+        cursor:pointer;
+
+    }
+
+    .checkout-btn:hover{
+        background:#6f472d;
+    }
+
+    .hidden{
+        display:none;
+    }
+
+    .success-box{
+        text-align:center;
+    }
+
+    .success-box h2{
+        color:#4CAF50;
+    }
+
+    .invoice{
+        margin-top:20px;
+        text-align:left;
+    }
+
+    .invoice-item{
+        display:flex;
+        justify-content:space-between;
+        padding:10px 0;
+        border-bottom:1px dashed #ddd;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<div id="navbar"></div>
+
+<div class="checkout-container">
+
+    <!-- FORM CHECKOUT -->
+
+    <div id="checkout-section" class="checkout-card">
+
+        <h2>Checkout Pesanan</h2>
+
+        <div id="checkout-items"></div>
+
+        <div id="checkout-total"
+            class="checkout-total">
+
+            Total : Rp 0
+
+        </div>
+
+        <form id="checkoutForm">
+
+            <div class="form-group">
+
+                <label>Nama Lengkap</label>
+
+                <input
+                    type="text"
+                    id="nama"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Nomor WhatsApp</label>
+
+                <input
+                    type="text"
+                    id="telepon"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Alamat Lengkap</label>
+
+                <textarea
+                    id="alamat"
+                    rows="3"
+                    required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Metode Pengiriman</label>
+
+                <select id="kurir" required>
+
+                    <option value="">
+                        Pilih Kurir
+                    </option>
+
+                    <option>
+                        JNE
+                    </option>
+
+                    <option>
+                        J&T
+                    </option>
+
+                    <option>
+                        SiCepat
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+                type="submit"
+                class="checkout-btn">
+
+                Konfirmasi Pesanan
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- INVOICE -->
+
+    <div id="invoice-section"
+        class="checkout-card hidden">
+
+        <div class="success-box">
+
+            <h2>
+                ✅ Pesanan Berhasil
+            </h2>
+
+            <p>
+                Terima kasih telah berbelanja di CatCare
+            </p>
+
+        </div>
+
+        <div class="invoice">
+
+            <div class="invoice-item">
+                <span>Nama</span>
+                <span id="invNama"></span>
+            </div>
+
+            <div class="invoice-item">
+                <span>WhatsApp</span>
+                <span id="invTelepon"></span>
+            </div>
+
+            <div class="invoice-item">
+                <span>Alamat</span>
+                <span id="invAlamat"></span>
+            </div>
+
+            <div class="invoice-item">
+                <span>Kurir</span>
+                <span id="invKurir"></span>
+            </div>
+
+            <div id="invoice-items"></div>
+
+            <div class="checkout-total"
+                id="invoice-total">
+
+                Rp 0
+
+            </div>
+
+        </div>
+
+        <a href="index.html"
+            class="hero-btn"
+            onclick="clearCart()">
+
+            Kembali ke Beranda
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    let cart =
+    JSON.parse(
+        localStorage.getItem("cart")
+    ) || [];
+
+    let total = 0;
+
+    function renderCheckout(){
+
+        let container =
+        document.getElementById(
+            "checkout-items"
+        );
+
+        container.innerHTML = "";
+
+        total = 0;
+
+        if(cart.length === 0){
+
+            container.innerHTML =
+            "<p>Keranjang kosong.</p>";
+
+            return;
+
+        }
+
+        cart.forEach(item=>{
+
+            let subtotal =
+            item.price * item.qty;
+
+            total += subtotal;
+
+            container.innerHTML += `
+
+            <div class="checkout-item">
+
+                <span>
+
+                    ${item.name}
+                    (${item.qty}x)
+
+                </span>
+
+                <span>
+
+                    Rp ${subtotal.toLocaleString('id-ID')}
+
+                </span>
+
+            </div>
+
+            `;
+
+        });
+
+        document
+        .getElementById(
+            "checkout-total"
+        )
+        .innerHTML =
+
+        "Total : Rp " +
+
+        total.toLocaleString("id-ID");
+
+    }
+
+    renderCheckout();
+
+    document
+    .getElementById("checkoutForm")
+
+    .addEventListener(
+        "submit",
+        function(e){
+
+        e.preventDefault();
+
+        document
+        .getElementById(
+            "checkout-section"
+        )
+        .classList.add("hidden");
+
+        document
+        .getElementById(
+            "invoice-section"
+        )
+        .classList.remove("hidden");
+
+        document
+        .getElementById("invNama")
+        .innerText =
+        nama.value;
+
+        document
+        .getElementById("invTelepon")
+        .innerText =
+        telepon.value;
+
+        document
+        .getElementById("invAlamat")
+        .innerText =
+        alamat.value;
+
+        document
+        .getElementById("invKurir")
+        .innerText =
+        kurir.value;
+
+        let invoiceItems =
+        document.getElementById(
+            "invoice-items"
+        );
+
+        invoiceItems.innerHTML = "";
+
+        cart.forEach(item=>{
+
+            invoiceItems.innerHTML += `
+
+            <div class="invoice-item">
+
+                <span>
+
+                    ${item.name}
+                    (${item.qty}x)
+
+                </span>
+
+                <span>
+
+                    Rp ${(item.price * item.qty)
+                    .toLocaleString('id-ID')}
+
+                </span>
+
+            </div>
+
+            `;
+
+        });
+
+        document
+        .getElementById(
+            "invoice-total"
+        )
+        .innerHTML =
+
+        "Total : Rp " +
+
+        total.toLocaleString('id-ID');
+
+    });
+
+    function clearCart(){
+
+        localStorage.removeItem("cart");
+
+    }
+
+</script>
+
+<script src="js/cart.js"></script>
+<script src="js/navbar.js"></script>
+
+</body>
+
+</html>
